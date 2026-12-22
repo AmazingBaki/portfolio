@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#06070B">
+  <title>devbaky — Fullstack, Mobile & UI/UX Studio</title>
+  <meta name="description" content="Интерактивное портфолио Full-Cycle Product Engineer: веб-платформы, мобильные приложения iOS/Android и выразительный UI/UX.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="devbaky — Fullstack, Mobile & UI/UX Engineer">
+  <meta property="og:description" content="Веб-платформы, мобильные приложения iOS/Android и дизайн-системы. Один инженер от идеи до продакшена.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <!-- Subtle tactile grain -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- FIXED FLOATING HEADER -->
+  <header class="hdr" role="banner">
+    <div class="wrap hdr-inner">
+      <div class="hdr-left">
+        <a href="#top" class="brand" id="brandName">devbaky</a>
+      </div>
+
+      <!-- Scroll Progress Ring + Active Act -->
+      <a href="#work" class="act-indicator" aria-live="polite">
+        <svg class="act-ring" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+          <circle cx="16" cy="16" r="12" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+          <circle id="scrollRing" cx="16" cy="16" r="12" fill="none" stroke="var(--accent)" stroke-width="2"
+                  stroke-linecap="round" stroke-dasharray="75.4" stroke-dashoffset="75.4" transform="rotate(-90 16 16)"/>
+        </svg>
+        <span id="actLabel" class="mono">01 · STUDIO</span>
+      </a>
+
+      <div class="hdr-right">
+        <button type="button" class="pill-btn cmd-trigger" id="cmdOpenBtn" aria-label="Open command palette (Ctrl+K)">
+          <span class="mono">⌘K</span>
+        </button>
+
+        <a href="#contact" class="btn btn-light btn-sm hdr-cta" id="navCta">Обсудить проект</a>
+
+        <button type="button" class="pill-btn" id="soundToggle" aria-pressed="false" aria-label="Toggle tactile sound">
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M2.5 7v4h3l4 3V4l-4 3h-3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path class="s-wave" d="M12.5 6.8a3.2 3.2 0 0 1 0 4.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            <path class="s-wave" d="M14.6 4.7a6 6 0 0 1 0 8.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="mono sound-txt" id="soundLabel">Звук</span>
+        </button>
+
+        <div class="lang-seg" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="kg">KG</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================================================================ -->
+    <!-- ACT 01 — FULL-VIEWPORT HERO WITH MAGNETIC CANVAS + 3D DECK       -->
+    <!-- ================================================================ -->
+    <section id="top" class="act act-hero" data-act="0">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-h1" id="heroTitle">Делаю веб-сервисы, мобильные приложения и интерфейсы — от макета до релиза.</h1>
+          <p class="hero-sub" id="heroSub"></p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-light" id="heroCtaPrimary">Собрать проект</a>
+            <a href="#work" class="btn btn-glass" id="heroCtaSecondary">Смотреть кейсы</a>
+          </div>
+
+          <a href="#work" class="scroll-cue mono">
+            <span class="cue-arrow" aria-hidden="true">↓</span>
+            <span id="heroScrollText">Листайте вниз</span>
+          </a>
+        </div>
+
+        <!-- 3D INTERACTIVE STACK DECK (3 OVERLAPPING GLASS PLANES) -->
+        <div class="hero-deck-wrap">
+          <div class="deck-tabs" id="deckTabs" role="tablist" aria-label="Discipline stack"></div>
+          <div class="deck-stage" id="deckStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ACT 02 — FULL-VIEWPORT ADAPTIVE CASE STAGE (@PROPERTY MORPH)     -->
+    <!-- ================================================================ -->
+    <section id="work" class="act act-work" data-act="1">
+      <div class="wrap work-shell">
+        <div class="bar-top">
+          <div class="work-bar-left">
+            <span class="bar-kicker"><span id="workKicker">Проекты</span><sup class="work-sup mono" id="workSup">4</sup></span>
+            <div class="work-filters" id="workFilters" role="tablist" aria-label="Filter cases"></div>
+          </div>
+          <span class="mono bar-count" id="workCount">01 / 04</span>
+        </div>
+
+        <div class="work-main">
+          <div class="work-info">
+            <p class="work-cat" id="workCat"></p>
+            <h2 class="work-title"><span class="work-slash" aria-hidden="true">/</span><span id="workTitle">Kargo OS</span></h2>
+            <p class="work-desc" id="workDesc"></p>
+
+            <div class="work-hero-stat" id="workHeroStat"></div>
+
+            <div class="work-tags" id="workTags"></div>
+
+            <!-- 4-step segmented walkthrough -->
+            <div class="tour-box">
+              <div class="tour-bars" id="tourBars" role="tablist"></div>
+              <div class="tour-row">
+                <p class="tour-text" id="tourText"></p>
+                <div class="tour-btns">
+                  <button type="button" class="round-btn sm" id="stepPrev" aria-label="Previous step">←</button>
+                  <button type="button" class="round-btn sm" id="stepNext" aria-label="Next step">→</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="work-actions">
+              <button type="button" class="btn btn-light" id="openCaseBtn">Полный разбор ↗</button>
+              <button type="button" class="btn btn-glass" id="discussCaseBtn">Хочу похожий проект</button>
+            </div>
+          </div>
+
+          <!-- 3D Cursor-Tilt Interactive Mockup Stage -->
+          <div class="tilt-wrap">
+            <div class="tilt-card" id="tiltCard">
+              <div class="tilt-sheen" aria-hidden="true"></div>
+              <div class="tilt-content" id="workPreview"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Kinetic Project Rail -->
+        <div class="work-rail">
+          <button type="button" class="round-btn" id="casePrev" aria-label="Previous project">←</button>
+          <div class="rail-pins" id="railPins" role="tablist" aria-label="Projects"></div>
+          <button type="button" class="round-btn" id="caseNext" aria-label="Next project">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ACT 03 — STICKY SPLIT + GIANT EDITORIAL ACCORDION ROWS           -->
+    <!-- ================================================================ -->
+    <section id="craft" class="act act-craft" data-act="2">
+      <div class="wrap craft-split">
+        <div class="craft-sticky">
+          <span class="bar-kicker" id="craftKicker">Специализация</span>
+          <h2 class="sec-h2" id="craftTitle">Что именно я делаю</h2>
+          <p class="sec-sub" id="craftSub"></p>
+
+          <div class="craft-cta-wrap">
+            <a href="#contact" class="btn btn-light" id="craftCtaBtn">Обсудить задачу</a>
+          </div>
+
+          <!-- Interactive Cycling Fact Counter (studio.digital-lab inspired) -->
+          <div class="fact-widget" aria-live="polite">
+            <div class="fact-top">
+              <span class="fact-num" id="factNum">4+</span>
+              <div class="fact-nav">
+                <button type="button" class="round-btn sm" id="factPrev" aria-label="Previous fact">←</button>
+                <span class="mono fact-idx" id="factIdx">01 / 04</span>
+                <button type="button" class="round-btn sm" id="factNext" aria-label="Next fact">→</button>
+              </div>
+            </div>
+            <p class="fact-label" id="factLabel"></p>
+          </div>
+        </div>
+
+        <div class="craft-rows" id="craftRows"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ACT 04 — INTERACTIVE PROCESS RIBBON + LIVE STACK SYNC            -->
+    <!-- ================================================================ -->
+    <section id="process" class="act act-process" data-act="3">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mono bar-kicker" id="procKicker">04 · КАК МЫ ИДЁМ К РЕЛИЗУ</span>
+          <h2 class="sec-h2" id="procTitle">Четыре этапа. Прозрачный ритм.</h2>
+          <p class="sec-sub" id="procSub"></p>
+        </div>
+
+        <div class="proc-ribbon" id="procRibbon"></div>
+
+        <div class="proc-stack-bar">
+          <span class="mono proc-stack-label" id="procStackLabel">ACTIVE STAGE STACK</span>
+          <div class="proc-stack-pills" id="procStackPills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- ACT 05 — FULL-VIEWPORT PROJECT CONFIGURATOR                      -->
+    <!-- ================================================================ -->
+    <section id="contact" class="act act-contact" data-act="4">
+      <div class="wrap brief-grid">
+        <div class="brief-wrap">
+          <span class="mono bar-kicker" id="contactKicker">05 · КОНФИГУРАТОР ПРОЕКТА</span>
+          <h2 class="sec-h2" id="contactTitle">Соберите контур вашей задачи.</h2>
+          <p class="sec-sub brief-sub" id="contactSub"></p>
+
+          <div class="brief-counter mono">
+            <span id="briefNum" class="brief-big-num">03</span>
+            <span id="briefSuffix">из 8 модулей</span>
+          </div>
+
+          <div class="brief-chips" id="briefChips" role="group" aria-label="Project modules"></div>
+
+          <div class="brief-box">
+            <p id="briefText" class="brief-text"></p>
+          </div>
+
+          <div class="brief-actions">
+            <a href="https://t.me/devbaky" target="_blank" rel="noopener noreferrer" class="btn btn-light" id="tgBtn">Отправить в Telegram ↗</a>
+            <button type="button" class="btn btn-glass" id="copyBtn">Скопировать бриф</button>
+            <button type="button" class="text-btn mono" id="allBtn">Выбрать все</button>
+          </div>
+
+          <div class="direct-row mono">
+            <a href="mailto:devbaky@gmail.com" id="dirEmail">devbaky@gmail.com</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://t.me/devbaky" target="_blank" rel="noopener noreferrer" id="dirTg">TG @devbaky</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://instagram.com/devbaky" target="_blank" rel="noopener noreferrer" id="dirIg">IG @devbaky</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/AmazingBaki" target="_blank" rel="noopener noreferrer" id="dirGh">github.com/AmazingBaki</a>
+          </div>
+        </div>
+
+        <div class="brief-visual" aria-hidden="true">
+          <svg id="briefSvg" class="brief-svg" viewBox="0 0 460 460" fill="none">
+            <defs>
+              <radialGradient id="briefHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#5B8CFF" stop-opacity="0.22"/>
+                <stop offset="55%" stop-color="#34D399" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#06070B" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="230" cy="230" r="215" fill="url(#briefHalo)"/>
+            <circle cx="230" cy="230" r="196" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="4 7" class="orbit-spin"/>
+            <circle cx="230" cy="230" r="152" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+            <circle cx="230" cy="230" r="82" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+            <g id="briefSvgEdges"></g>
+            <g id="briefSvgNodes"></g>
+            <circle cx="230" cy="230" r="34" fill="#080910" stroke="#34D399" stroke-width="1.8" id="briefSvgHub"/>
+            <text id="briefSvgCount" x="230" y="235" text-anchor="middle" fill="#F2F1EC" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">03/08</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <div class="wrap foot-inner mono">
+      <span id="footCopy">© 2026 Bakyt.Dev</span>
+      <span id="footNote">Спроектировано и собрано вручную.</span>
+      <a href="#top" id="footTop">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN VIEW TRANSITION MODAL (USED BY BOTH CASES & CRAFT) -->
+  <dialog id="studioModal" class="studio-dlg" aria-labelledby="dlgTitle">
+    <div class="wrap dlg-inner">
+      <div class="dlg-top">
+        <span class="mono dlg-kicker" id="dlgKicker"></span>
+        <div class="dlg-controls">
+          <div class="dlg-pager mono" id="dlgPager">
+            <button type="button" class="round-btn sm" id="dlgPrev" aria-label="Previous">←</button>
+            <span id="dlgCount">01 / 06</span>
+            <button type="button" class="round-btn sm" id="dlgNext" aria-label="Next">→</button>
+          </div>
+          <button type="button" class="round-btn" id="dlgClose" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="dlg-body">
+        <div class="dlg-left">
+          <h2 class="dlg-title" id="dlgTitle"></h2>
+          <p class="dlg-desc" id="dlgDesc"></p>
+          <p class="mono dlg-subhead" id="dlgLabel1"></p>
+          <ul class="dlg-list" id="dlgList"></ul>
+          <div class="dlg-callout" id="dlgCallout"></div>
+          <button type="button" class="btn btn-light" id="dlgActionBtn"></button>
+        </div>
+        <div class="dlg-right" id="dlgRight"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- COMMAND PALETTE (Ctrl+K / Cmd+K) -->
+  <dialog id="cmdModal" class="cmd-dlg" aria-label="Command Palette">
+    <div class="cmd-box">
+      <div class="cmd-head">
+        <span class="mono cmd-prompt" aria-hidden="true">›</span>
+        <input type="text" id="cmdInput" class="cmd-input" placeholder="Поиск секции, кейса или действия..." autocomplete="off" spellcheck="false">
+        <kbd class="mono cmd-kbd">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <div class="cmd-foot mono">
+        <span>↑↓ навигация · Enter выбрать</span>
+        <span>Ctrl+K / ⌘K</span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
