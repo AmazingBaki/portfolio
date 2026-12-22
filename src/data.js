@@ -37,7 +37,7 @@ export const UI = {
       scroll: "Ниже — кейсы",
       layers: [
         { key: "web", tag: "Веб и сервер", title: "Fullstack Web", metric: "Next.js · Node · PostgreSQL", code: "TypeScript end-to-end" },
-        { key: "mobile", tag: "iOS и Android", title: "Mobile Apps", metric: "Flutter · React Native", code: "60fps · офлайн-режим" },
+        { key: "mobile", tag: "iOS и Android", title: "Mobile Apps", metric: "Flutter · Dart", code: "60fps · офлайн-режим" },
         { key: "uiux", tag: "Интерфейсы", title: "UI/UX и системы", metric: "Figma · CSS-токены", code: "Прототипы и дизайн-киты" },
       ],
     },
@@ -122,7 +122,7 @@ export const UI = {
       scroll: "Selected work below",
       layers: [
         { key: "web", tag: "Web & backend", title: "Fullstack Web", metric: "Next.js · Node · PostgreSQL", code: "TypeScript end-to-end" },
-        { key: "mobile", tag: "iOS & Android", title: "Mobile Apps", metric: "Flutter · React Native", code: "60fps · offline-ready" },
+        { key: "mobile", tag: "iOS & Android", title: "Mobile Apps", metric: "Flutter · Dart", code: "60fps · offline-ready" },
         { key: "uiux", tag: "Interfaces", title: "UI/UX Systems", metric: "Figma · CSS tokens", code: "Prototypes & component kits" },
       ],
     },
@@ -207,7 +207,7 @@ export const UI = {
       scroll: "Төмөндө — кейстер",
       layers: [
         { key: "web", tag: "Веб жана сервер", title: "Fullstack Web", metric: "Next.js · Node · PostgreSQL", code: "TypeScript end-to-end" },
-        { key: "mobile", tag: "iOS жана Android", title: "Mobile Apps", metric: "Flutter · React Native", code: "60fps · офлайн-режим" },
+        { key: "mobile", tag: "iOS жана Android", title: "Mobile Apps", metric: "Flutter · Dart", code: "60fps · офлайн-режим" },
         { key: "uiux", tag: "Интерфейстер", title: "UI/UX системалар", metric: "Figma · CSS-токендер", code: "Прототип жана UI-кит" },
       ],
     },
@@ -331,7 +331,7 @@ export const CASES = [
     bg1: "#11241D",
     mockup: "wallet",
     briefKey: "mobile",
-    tags: ["Flutter", "Swift", "SQLite", "Biometrics"],
+    tags: ["Flutter", "Dart", "SQLite", "Biometrics"],
     cat: { ru: "Мобильное приложение · Финтех", en: "Mobile app · Fintech", kg: "Мобилдик тиркеме · Финтех" },
     name: "TengeFlow",
     desc: {
@@ -499,7 +499,7 @@ export const CRAFT_ITEMS = [
     accent: "#6B93E8",
     kicker: { ru: "iOS и Android", en: "iOS & Android", kg: "iOS жана Android" },
     title: { ru: "Мобильные приложения", en: "Mobile Applications", kg: "Мобилдик тиркемелер" },
-    stat: "Flutter · React Native",
+    stat: "Flutter · Dart",
     desc: {
       ru: "Приложения с плавными 60fps-жестами, офлайн-кэшем, биометрией и публикацией в сторы.",
       en: "Mobile apps with 60fps gestures, offline storage, biometrics, and full store release.",
