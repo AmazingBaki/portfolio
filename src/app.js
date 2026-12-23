@@ -1,4 +1,4 @@
-import { PROFILE, UI, CASES, CRAFT_ITEMS, BRIEF_MODULES } from "./data.js";
+import { PROFILE, UI, CASES, CRAFT_ITEMS, CERTIFICATES, BRIEF_MODULES } from "./data.js";
 import { sound } from "./audio.js";
 
 const state = {
@@ -13,6 +13,7 @@ const state = {
   craftOpenIdx: 0,
   factIdx: 0,
   procIdx: 0,
+  certFilter: "all",
   modalType: "craft", // "craft" | "case"
   modalIdx: 0,
   selectedBrief: new Set(["web", "mobile", "design"]),
@@ -622,7 +623,61 @@ function renderProcess() {
 }
 
 // ============================================================================
-// ACT 05 — ORBITAL SVG PROJECT CONFIGURATOR
+// ACT 05 — CERTIFICATES & CREDENTIALS
+// ============================================================================
+function renderCerts() {
+  const lang = state.lang;
+  const t = UI[lang].certs;
+  const list =
+    state.certFilter === "all"
+      ? CERTIFICATES
+      : CERTIFICATES.filter((c) => c.category === state.certFilter);
+
+  $("#certsKicker").textContent = t.kicker;
+  $("#certsSup").textContent = String(list.length);
+  $("#certsTitle").textContent = t.title;
+  $("#certsSub").textContent = t.sub;
+
+  const filtersEl = $("#certsFilters");
+  filtersEl.innerHTML = "";
+  t.filters.forEach((f) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.setAttribute("aria-selected", String(f.key === state.certFilter));
+    btn.className = `wf-btn${f.key === state.certFilter ? " active" : ""}`;
+    btn.textContent = f.label;
+    btn.addEventListener("click", () => {
+      state.certFilter = f.key;
+      sound.play("tick");
+      renderCerts();
+    });
+    filtersEl.appendChild(btn);
+  });
+
+  const listEl = $("#certsList");
+  listEl.innerHTML = list
+    .map((item) => {
+      const right = item.url
+        ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="cert-action">${t.verify} ↗</a>`
+        : `<span class="cert-badge">${item.category.toUpperCase()}</span>`;
+      return `
+        <div class="cert-row">
+          <span class="cert-year">${item.year}</span>
+          <div class="cert-main">
+            <span class="cert-issuer">${item.issuer}</span>
+            <h3 class="cert-title">${item.title[lang]}</h3>
+            <span class="cert-meta">${item.meta}</span>
+          </div>
+          <div>${right}</div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+// ============================================================================
+// ACT 06 — ORBITAL SVG PROJECT CONFIGURATOR
 // ============================================================================
 function renderBriefVisual() {
   const edgesEl = $("#briefSvgEdges");
@@ -828,6 +883,7 @@ function applyLang(lang) {
   renderWork();
   renderCraftRows();
   renderProcess();
+  renderCerts();
   renderBrief();
   if ($("#studioModal").open) renderModalContent();
   updateScroll();
@@ -1123,7 +1179,7 @@ function initPowerControls() {
 
   // Gentle scroll-reveal choreography
   if (!reducedMotion()) {
-    const targets = $$(".sec-head, .craft-rows, .proc-ribbon, .proc-stack-bar, .brief-wrap");
+    const targets = $$(".sec-head, .craft-rows, .proc-ribbon, .proc-stack-bar, .certs-list, .brief-wrap");
     targets.forEach((el) => el.classList.add("reveal"));
     const revIo = new IntersectionObserver(
       (entries) => {

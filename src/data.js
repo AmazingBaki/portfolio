@@ -26,7 +26,8 @@ export const UI = {
       { id: "work", num: "02", label: "Проекты" },
       { id: "craft", num: "03", label: "Навыки" },
       { id: "process", num: "04", label: "Процесс" },
-      { id: "contact", num: "05", label: "Контакт" },
+      { id: "certs", num: "05", label: "Образование" },
+      { id: "contact", num: "06", label: "Контакт" },
     ],
     hero: {
       meta: "Бишкек · Удалённо · Fullstack, Mobile и UI/UX",
@@ -82,6 +83,19 @@ export const UI = {
         { num: "04", title: "Релиз и передача", desc: "Настраиваю CI/CD, выкладываю в App Store / Google Play или на сервер и передаю чистый репозиторий.", stack: ["Docker", "GitHub Actions", "App Store / Play", "Оптимизация скорости"] },
       ],
     },
+    certs: {
+      kicker: "Образование и сертификаты",
+      title: "Образование, курсы и достижения",
+      sub: "Университет, профильные сертификаты и награды — всё редактируется в одном списке.",
+      filters: [
+        { key: "all", label: "Все" },
+        { key: "edu", label: "Образование" },
+        { key: "dev", label: "Разработка" },
+        { key: "design", label: "UI/UX" },
+        { key: "award", label: "Достижения" },
+      ],
+      verify: "Открыть",
+    },
     contact: {
       kicker: "Связаться",
       title: "Расскажите о задаче",
@@ -111,7 +125,8 @@ export const UI = {
       { id: "work", num: "02", label: "Work" },
       { id: "craft", num: "03", label: "Skills" },
       { id: "process", num: "04", label: "Process" },
-      { id: "contact", num: "05", label: "Contact" },
+      { id: "certs", num: "05", label: "Education" },
+      { id: "contact", num: "06", label: "Contact" },
     ],
     hero: {
       meta: "Bishkek · Remote · Fullstack, Mobile & UI/UX",
@@ -167,6 +182,19 @@ export const UI = {
         { num: "04", title: "Release & handoff", desc: "CI/CD, App Store / Play submission or server deploy, speed checks, and clean repo handoff.", stack: ["Docker", "GitHub Actions", "App Store / Play", "Web Vitals"] },
       ],
     },
+    certs: {
+      kicker: "Education & certificates",
+      title: "Education, courses & awards",
+      sub: "Degree, engineering certifications, and milestones with direct verification links.",
+      filters: [
+        { key: "all", label: "All" },
+        { key: "edu", label: "Education" },
+        { key: "dev", label: "Engineering" },
+        { key: "design", label: "UI/UX" },
+        { key: "award", label: "Awards" },
+      ],
+      verify: "View",
+    },
     contact: {
       kicker: "Contact",
       title: "Tell me about your project",
@@ -196,7 +224,8 @@ export const UI = {
       { id: "work", num: "02", label: "Иштер" },
       { id: "craft", num: "03", label: "Көндүм" },
       { id: "process", num: "04", label: "Процесс" },
-      { id: "contact", num: "05", label: "Байланыш" },
+      { id: "certs", num: "05", label: "Билим" },
+      { id: "contact", num: "06", label: "Байланыш" },
     ],
     hero: {
       meta: "Бишкек · Remote · Fullstack, Mobile жана UI/UX",
@@ -251,6 +280,19 @@ export const UI = {
         { num: "03", title: "Иштеп чыгуу", desc: "Веб, мобилдик тиркеме жана API кодун жазам. Ар 3–4 күндө жандуу демо көрсөтөм.", stack: ["TypeScript", "React / Next.js", "Flutter", "Node.js", "PostgreSQL"] },
         { num: "04", title: "Релиз жана өткөрүү", desc: "CI/CD, App Store / Google Play же серверге деплой жана таза репозиторий.", stack: ["Docker", "GitHub Actions", "App Store / Play", "Ылдамдык аудити"] },
       ],
+    },
+    certs: {
+      kicker: "Билим жана сертификаттар",
+      title: "Билим, курстар жана жетишкендиктер",
+      sub: "Университет, профилдик сертификаттар жана сыйлыктар — баары бир тизмеде.",
+      filters: [
+        { key: "all", label: "Баары" },
+        { key: "edu", label: "Билим" },
+        { key: "dev", label: "Иштеп чыгуу" },
+        { key: "design", label: "UI/UX" },
+        { key: "award", label: "Жетишкендиктер" },
+      ],
+      verify: "Ачуу",
     },
     contact: {
       kicker: "Байланыш",
@@ -591,6 +633,75 @@ export const CRAFT_ITEMS = [
       kg: ["PDF жана билим базасынан издөө", "Агымдык жооп жана булак шилтемеси", "Чыгымдарды көзөмөлдөө", "Маалыматты жеке серверде сактоо"],
     },
     outcome: { ru: "Конкретная экономия времени команды без лишней магии.", en: "Real hours saved for your team without hype.", kg: "Команданын убактысын реалдуу үнөмдөө." },
+  },
+];
+
+// Add your real university degree, certificates, hackathon awards, and links here.
+export const CERTIFICATES = [
+  {
+    id: "edu-university",
+    year: "2022–2026",
+    category: "edu",
+    issuer: "Университет · Программная инженерия",
+    title: {
+      ru: "Бакалавр в области программной инженерии (Computer Science)",
+      en: "B.Sc. in Software Engineering / Computer Science",
+      kg: "Программалык инженерия боюнча бакалавр (Computer Science)",
+    },
+    meta: "Алгоритмы · Базы данных · Веб и мобильная разработка",
+    url: "",
+  },
+  {
+    id: "cert-fullstack",
+    year: "2026",
+    category: "dev",
+    issuer: "Meta / Coursera",
+    title: {
+      ru: "Full-Stack Web Development Specialization",
+      en: "Full-Stack Web Development Specialization",
+      kg: "Full-Stack Web Development Specialization",
+    },
+    meta: "TypeScript · React · Node.js · PostgreSQL",
+    url: "",
+  },
+  {
+    id: "cert-flutter",
+    year: "2025",
+    category: "dev",
+    issuer: "Flutter & Dart",
+    title: {
+      ru: "Cross-Platform Mobile App Development (Flutter)",
+      en: "Cross-Platform Mobile App Development (Flutter)",
+      kg: "Cross-Platform Mobile App Development (Flutter)",
+    },
+    meta: "Flutter · Dart · SQLite · Firebase",
+    url: "",
+  },
+  {
+    id: "cert-uiux",
+    year: "2025",
+    category: "design",
+    issuer: "Google UX Design",
+    title: {
+      ru: "Product UI/UX & Design Systems in Figma",
+      en: "Product UI/UX & Design Systems in Figma",
+      kg: "Product UI/UX & Design Systems in Figma",
+    },
+    meta: "Figma Variables · Prototyping · Accessibility",
+    url: "",
+  },
+  {
+    id: "cert-award",
+    year: "2026",
+    category: "award",
+    issuer: "Tech Hackathon",
+    title: {
+      ru: "Участник и призёр хакатона по разработке цифровых продуктов",
+      en: "Digital Product Engineering Hackathon Award",
+      kg: "Санариптик өнүмдөр хакатонунун сыйлыгы",
+    },
+    meta: "MVP · Product Design · Fullstack",
+    url: "",
   },
 ];
 

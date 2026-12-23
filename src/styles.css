@@ -1374,7 +1374,109 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 /* ============================================================================
-   ACT 05 — FULL-VIEWPORT PROJECT CONFIGURATOR
+   ACT 05 — CERTIFICATES & CREDENTIALS
+   ============================================================================ */
+.act-certs {
+  padding: clamp(84px, 9.5vw, 136px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.certs-bar {
+  margin-bottom: 28px;
+}
+
+.certs-head {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.certs-list {
+  border-top: 1px solid var(--line);
+}
+
+.cert-row {
+  display: grid;
+  grid-template-columns: 98px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.2s ease;
+}
+
+.cert-row:hover {
+  border-bottom-color: var(--line-2);
+}
+
+.cert-year {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.cert-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cert-issuer {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.cert-title {
+  font-family: var(--f-display);
+  font-size: clamp(16px, 1.55vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.cert-meta {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.cert-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.cert-action:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: rgba(107, 147, 232, 0.1);
+}
+
+.cert-badge {
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px dashed var(--line);
+}
+
+@media (max-width: 720px) {
+  .cert-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ============================================================================
+   ACT 06 — FULL-VIEWPORT PROJECT CONFIGURATOR
    ============================================================================ */
 .act-contact {
   min-height: 92svh;
