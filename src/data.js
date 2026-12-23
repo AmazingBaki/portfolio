@@ -26,8 +26,7 @@ export const UI = {
       { id: "work", num: "02", label: "Проекты" },
       { id: "craft", num: "03", label: "Навыки" },
       { id: "process", num: "04", label: "Процесс" },
-      { id: "certs", num: "05", label: "Образование" },
-      { id: "contact", num: "06", label: "Контакт" },
+      { id: "contact", num: "05", label: "Контакт" },
     ],
     hero: {
       meta: "Бишкек · Удалённо · Fullstack, Mobile и UI/UX",
@@ -125,8 +124,7 @@ export const UI = {
       { id: "work", num: "02", label: "Work" },
       { id: "craft", num: "03", label: "Skills" },
       { id: "process", num: "04", label: "Process" },
-      { id: "certs", num: "05", label: "Education" },
-      { id: "contact", num: "06", label: "Contact" },
+      { id: "contact", num: "05", label: "Contact" },
     ],
     hero: {
       meta: "Bishkek · Remote · Fullstack, Mobile & UI/UX",
@@ -224,8 +222,7 @@ export const UI = {
       { id: "work", num: "02", label: "Иштер" },
       { id: "craft", num: "03", label: "Көндүм" },
       { id: "process", num: "04", label: "Процесс" },
-      { id: "certs", num: "05", label: "Билим" },
-      { id: "contact", num: "06", label: "Байланыш" },
+      { id: "contact", num: "05", label: "Байланыш" },
     ],
     hero: {
       meta: "Бишкек · Remote · Fullstack, Mobile жана UI/UX",
